@@ -22,10 +22,7 @@
     const navLinks = document.getElementById('navLinks');
     const backToTopBtn = document.getElementById('backToTop');
     const toast = document.getElementById('toast');
-    const productModal = document.getElementById('productModal');
-    const modalClose = document.getElementById('modalClose');
-    const productInquiryForm = document.getElementById('productInquiryForm');
-    const contactForm = document.getElementById('contactForm');
+    // productModal removed — unified modal now handled by cart.js
 
     // =============================================
     // 1. NAVBAR SCROLL EFFECT
@@ -241,60 +238,8 @@
         });
     });
 
-    // =============================================
-    // 7. PRODUCT INQUIRY MODAL
-    // =============================================
-    const productCTAs = document.querySelectorAll('.product-cta');
-    const formProductName = document.getElementById('formProductName');
-    const modalProductName = document.getElementById('modalProductName');
-
-    function openModal(productName) {
-        if (!productModal) return;
-        if (formProductName) formProductName.value = productName;
-        if (modalProductName) modalProductName.textContent = productName;
-        productModal.classList.add('active');
-        productModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-
-        // Focus trap: focus first input
-        setTimeout(function () {
-            var firstInput = productModal.querySelector('input:not([type="hidden"])');
-            if (firstInput) firstInput.focus();
-        }, 300);
-    }
-
-    function closeModal() {
-        if (!productModal) return;
-        productModal.classList.remove('active');
-        productModal.setAttribute('aria-hidden', 'true');
-        // Only restore scroll if mobile menu isn't open
-        if (!document.body.classList.contains('menu-open')) {
-            document.body.style.overflow = '';
-        }
-    }
-
-    productCTAs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            openModal(btn.dataset.product);
-        });
-    });
-
-    if (modalClose) {
-        modalClose.addEventListener('click', closeModal);
-    }
-
-    if (productModal) {
-        productModal.addEventListener('click', function (e) {
-            if (e.target === productModal) closeModal();
-        });
-    }
-
-    // ESC to close modal
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && productModal && productModal.classList.contains('active')) {
-            closeModal();
-        }
-    });
+    // Old product modal code removed — unified modal in cart.js
+    const contactForm = document.getElementById('contactForm');
 
     // =============================================
     // 8. FORM SUBMISSION → GOOGLE SHEETS
@@ -355,7 +300,6 @@
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
                 submitBtn.style.opacity = '';
-                closeModal();
             }, 1500);
             return;
         }
@@ -371,7 +315,6 @@
                 if (data.result === 'success') {
                     showToast('✅ Votre demande a été envoyée avec succès ! Nous vous contacterons bientôt.', 'success');
                     form.reset();
-                    closeModal();
                 } else {
                     showToast('❌ Une erreur est survenue. Veuillez réessayer.', 'error');
                 }
@@ -386,14 +329,8 @@
             });
     }
 
-    // Product inquiry form
-    if (productInquiryForm) {
-        productInquiryForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var submitBtn = document.getElementById('inquirySubmitBtn');
-            submitToGoogleSheets(productInquiryForm, submitBtn);
-        });
-    }
+    // Product inquiry form removed — now handled by unified modal in cart.js
+
 
     // Contact page form
     if (contactForm) {

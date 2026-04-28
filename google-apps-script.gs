@@ -6,7 +6,7 @@
  * 1. Go to https://sheets.google.com and create a new spreadsheet
  * 2. Name it "AAPT - Demandes Clients"
  * 3. In Row 1, add these headers:
- *    Timestamp | Nom | Téléphone | Email | Produit | Sujet | Message | Source
+ *    Timestamp | Nom | Téléphone | Produit | Message | Source | Marque | Adresse
  * 4. Go to Extensions → Apps Script
  * 5. Delete any existing code and paste this entire file
  * 6. Click Deploy → New deployment
@@ -25,22 +25,22 @@ function doPost(e) {
     var timestamp = e.parameter.timestamp || new Date().toLocaleString('fr-FR');
     var name = e.parameter.name || '';
     var phone = e.parameter.phone || '';
-    var email = e.parameter.email || '';
     var product = e.parameter.product || '';
-    var subject = e.parameter.subject || '';
     var message = e.parameter.message || '';
     var source = e.parameter.source || '';
+    var brand = e.parameter.brand || '';
+    var adresse = e.parameter.adresse || '';
 
     // Append row to spreadsheet
     sheet.appendRow([
       timestamp,
       name,
       phone,
-      email,
       product,
-      subject,
       message,
-      source
+      source,
+      brand,
+      adresse
     ]);
 
     // Return success response
